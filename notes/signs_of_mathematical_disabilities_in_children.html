@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兒童數學學習障礙的徵兆 | Signs of Mathematical Disabilities in Children</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #faf8f5;
+      --bg-card: #fffefc;
+      --ink: #3d3a36;
+      --ink-muted: #78726a;
+      --sage: #6b8e7b;
+      --sage-soft: #e6efe9;
+      --terracotta: #c97b63;
+      --terracotta-soft: #f7e9e4;
+      --slate: #6b8299;
+      --slate-soft: #e8eef3;
+      --ochre: #d4a373;
+      --ochre-soft: #f8efe4;
+      --lavender: #8e7dbe;
+      --lavender-soft: #efecf8;
+      --border-warm: #e8e2d9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(#e6dfd5 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,254,252,0.5), rgba(250,248,245,0.8));
+      background-size: 24px 24px, 100% 100%;
+      color: var(--ink);
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .stationery-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-warm);
+      box-shadow: 0 12px 32px -12px rgba(61, 58, 54, 0.08), 0 2px 6px rgba(61, 58, 54, 0.03);
+    }
+
+    /* Lively Keyframe Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes wobbleSoft {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-4deg); }
+      75% { transform: rotate(4deg); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fingerTap {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-7px) scaleY(1.08); }
+    }
+
+    @keyframes sweatDrop {
+      0% { transform: translateY(0); opacity: 0; }
+      30% { opacity: 0.9; }
+      100% { transform: translateY(14px); opacity: 0; }
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 0.25; }
+    }
+
+    @keyframes spinConfused {
+      0% { transform: rotate(0deg); }
+      40% { transform: rotate(210deg); }
+      70% { transform: rotate(150deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes coinTumble {
+      0% { transform: translate(-40px, -25px) rotate(-25deg); opacity: 0; }
+      40% { opacity: 1; }
+      75% { transform: translate(6px, 4px) rotate(12deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    @keyframes headTilt {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(-7deg); }
+      70% { transform: rotate(7deg); }
+    }
+
+    @keyframes bounceTile {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .anim-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .anim-wobble { animation: wobbleSoft 2.2s ease-in-out infinite; }
+    .anim-pop { animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-sweat { animation: sweatDrop 1.8s ease-in infinite; }
+    .anim-dash { stroke-dasharray: 6 6; animation: dashFlow 1.2s linear infinite; }
+    .anim-head-tilt { animation: headTilt 2.8s ease-in-out infinite; transform-origin: center; }
+    .anim-bounce-tile { animation: bounceTile 1.6s ease-in-out infinite; }
+
+    .finger-active {
+      animation: fingerTap 0.55s ease-in-out;
+      fill: #c97b63 !important;
+      stroke: #9e5641 !important;
+    }
+
+    .stage-pill {
+      transition: all 0.22s ease;
+    }
+    .stage-pill.active {
+      background-color: var(--ink);
+      color: #fffefc;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(61, 58, 54, 0.16);
+    }
+
+    .lang-btn {
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background-color: var(--sage);
+      color: #fffefc;
+      box-shadow: 0 2px 6px rgba(107, 142, 123, 0.3);
+    }
+
+    .progress-fill {
+      transition: width 0.25s linear;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d6cfc5; border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#e6efe9] selection:text-[#3d3a36]">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4">
+
+    <!-- Top Header & Controls -->
+    <header class="stationery-card rounded-2xl px-4 py-3 sm:px-6 sm:py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#e6efe9] border border-[#cde0d4] flex items-center justify-center shrink-0 text-[#4f6d5c] font-bold text-lg">
+          123
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="badge-category" class="text-[11px] font-semibold tracking-wide uppercase px-2.5 py-0.5 rounded-full bg-[#f7e9e4] text-[#9e5641] border border-[#ecd2c8]">
+              兒童發展與神經心理
+            </span>
+            <span id="stage-counter" class="text-xs font-medium text-[#78726a]">
+              1 / 7
+            </span>
+          </div>
+          <h1 id="app-title" class="text-base sm:text-lg font-bold text-[#3d3a36] leading-snug mt-0.5">
+            兒童數學學習障礙的徵兆
+          </h1>
+        </div>
+      </div>
+
+      <!-- Language & Audio Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center bg-[#f3efe9] p-1 rounded-xl border border-[#e8e2d9]" role="group" aria-label="Language switch">
+          <button id="btn-lang-zh" type="button" class="lang-btn active px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">中文</button>
+          <button id="btn-lang-en" type="button" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-[#5e5850] cursor-pointer">EN</button>
+          <button id="btn-lang-bi" type="button" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-[#5e5850] cursor-pointer">雙語</button>
+        </div>
+
+        <button id="btn-sound" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-[#e8e2d9] bg-[#fffefc] hover:bg-[#f6f2ec] text-[#5e5850] flex items-center gap-1.5 cursor-pointer" title="Toggle Sound Effects">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">音效開</span>
+        </button>
+
+        <button id="btn-tts" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-[#e8e2d9] bg-[#fffefc] hover:bg-[#f6f2ec] text-[#5e5850] flex items-center gap-1.5 cursor-pointer" title="Read Aloud">
+          <span>🗣️</span>
+          <span id="tts-label">朗讀</span>
+        </button>
+
+        <button id="btn-source" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-[#e8e2d9] bg-[#f8efe4] hover:bg-[#f3e4d2] text-[#8a5d34] flex items-center gap-1 cursor-pointer">
+          <span>📄</span>
+          <span id="source-label">原文</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Theater Stage -->
+    <main class="stationery-card rounded-3xl overflow-hidden flex flex-col">
+      <!-- Auto-play progress bar -->
+      <div class="w-full h-1.5 bg-[#f0ebe3] overflow-hidden">
+        <div id="autoplay-progress" class="progress-fill h-full bg-[#c97b63]" style="width: 0%;"></div>
+      </div>
+
+      <!-- Stage Content Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left/Top: Animated SVG Canvas -->
+        <div class="lg:col-span-7 bg-[#f9f6f1] border-b lg:border-b-0 lg:border-r border-[#e8e2d9] p-4 sm:p-6 flex flex-col justify-between min-h-[310px] sm:min-h-[370px] relative">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="scene-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#fffefc] border border-[#e8e2d9] text-[#5e5850] shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-[#c97b63]"></span>
+              <span id="scene-pill-text">Sign 01</span>
+            </span>
+
+            <button id="btn-scene-action" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#6b8e7b] hover:bg-[#597a68] text-white shadow-xs transition cursor-pointer flex items-center gap-1.5">
+              <span>✨</span>
+              <span id="scene-action-label">重播動畫</span>
+            </button>
+          </div>
+
+          <!-- Dynamic SVG Theater -->
+          <div id="svg-stage" class="w-full flex-1 flex items-center justify-center my-1">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Interactive Mini Hint -->
+          <div id="scene-interaction-note" class="text-center text-[11px] sm:text-xs text-[#78726a] mt-2 font-medium">
+            點擊右上角按鈕可互動重播此情境動畫
+          </div>
+        </div>
+
+        <!-- Right/Bottom: Bilingual Narrative & Clinical Explanation -->
+        <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between bg-[#fffefc] gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span id="sign-number-badge" class="w-7 h-7 rounded-lg bg-[#f7e9e4] text-[#9e5641] font-bold text-sm flex items-center justify-center">
+                1
+              </span>
+              <h2 id="sign-title" class="text-lg sm:text-xl font-bold text-[#3d3a36] leading-snug">
+                長期依賴手指計數
+              </h2>
+            </div>
+
+            <div id="sign-title-sub" class="text-sm font-semibold text-[#6b8299] -mt-1 hidden">
+              Persistent Finger Counting
+            </div>
+
+            <!-- Main Narrative Box -->
+            <div id="narrative-zh-box" class="p-3.5 rounded-2xl bg-[#faf8f5] border border-[#ebe5dc]">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6b8e7b] mb-1">情境說明</div>
+              <p id="narrative-zh" class="text-sm sm:text-[15px] leading-relaxed text-[#3d3a36]">
+                在同儕早已停止使用掰手指的方法後，孩子仍持續依賴用手指頭數數來算出數學答案。
+              </p>
+            </div>
+
+            <div id="narrative-en-box" class="p-3.5 rounded-2xl bg-[#f4f7f9] border border-[#dfe6ec] hidden">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6b8299] mb-1">English Description</div>
+              <p id="narrative-en" class="text-sm sm:text-[14.5px] leading-relaxed text-[#3d3a36]">
+                Use of fingers to count out math solutions long after peers have stopped using this method.
+              </p>
+            </div>
+
+            <!-- Vivid Example / Clinical Cue -->
+            <div class="p-3.5 rounded-2xl bg-[#f8efe4]/70 border border-[#eddcc7]">
+              <div id="cue-label" class="text-[11px] font-semibold uppercase tracking-wider text-[#9c6b3b] mb-1">
+                日常觀察亮點
+              </div>
+              <p id="cue-zh" class="text-xs sm:text-sm leading-relaxed text-[#57493a]">
+                同學心算 4 + 3 秒答「7」時，孩子仍低頭把雙手手指一根根掰開重數。
+              </p>
+              <p id="cue-en" class="text-xs sm:text-sm leading-relaxed text-[#57493a] mt-1.5 hidden">
+                While classmates mentally answer 4 + 3 = 7 in a second, the child still counts each finger one by one.
+              </p>
+            </div>
+          </div>
+
+          <!-- Playback Controls -->
+          <div class="pt-3 border-t border-[#efeae2] flex items-center justify-between gap-2">
+            <button id="btn-prev" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#e8e2d9] bg-[#faf8f5] hover:bg-[#f0ebe3] text-[#3d3a36] transition cursor-pointer">
+              ← <span id="prev-label">上一個</span>
+            </button>
+
+            <button id="btn-autoplay" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#c97b63] hover:bg-[#b56a53] text-white shadow-xs transition cursor-pointer flex items-center gap-1.5">
+              <span id="autoplay-icon">▶</span>
+              <span id="autoplay-label">自動播放</span>
+            </button>
+
+            <button id="btn-next" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#e8e2d9] bg-[#faf8f5] hover:bg-[#f0ebe3] text-[#3d3a36] transition cursor-pointer">
+              <span id="next-label">下一個</span> →
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 7-Sign Stage Navigator -->
+    <nav class="stationery-card rounded-2xl p-2.5 sm:p-3" aria-label="Signs Navigation">
+      <div id="stage-pills" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+        <!-- Populated by JS -->
+      </div>
+    </nav>
+
+    <!-- Collapsible Original Source Reference -->
+    <section id="source-drawer" class="stationery-card rounded-2xl p-4 sm:p-5 hidden">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <h3 id="source-drawer-title" class="text-sm font-bold text-[#3d3a36]">
+          原文段落對照 (Original Passage)
+        </h3>
+        <button id="btn-close-source" type="button" class="text-xs font-semibold text-[#78726a] hover:text-[#3d3a36] cursor-pointer px-2 py-1 rounded-lg hover:bg-[#f3efe9]">
+          ✕
+        </button>
+      </div>
+      <p id="source-passage" class="text-xs sm:text-sm leading-loose text-[#524d47] bg-[#faf8f5] p-3.5 rounded-xl border border-[#ebe5dc]">
+        <!-- Highlighted dynamically -->
+      </p>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. Grounded Content Data (7 Signs from User Prompt)
+    // =========================================================
+    const SCENES = [
+      {
+        id: 1,
+        shortZh: '1. 手指計數',
+        shortEn: '1. Finger Counting',
+        titleZh: '長期依賴手指計數',
+        titleEn: 'Persistent Use of Finger Counting',
+        descZh: '在同儕早已停止使用掰手指的方法後，仍持續依賴用手指頭來計算數學解答。',
+        descEn: 'Use of fingers to count out math solutions long after peers have stopped using this method.',
+        cueZh: '同學心算 4 + 3 很快答出「7」，孩子仍需一根一根掰手指頭慢慢數。',
+        cueEn: 'While peers solve 4 + 3 mentally, the child still counts each finger one by one.',
+        actionZh: '重數一次',
+        actionEn: 'Recount Fingers',
+        hintZh: '觀察左邊同儕心算完成，右邊孩子仍在逐指數手指',
+        hintEn: 'Notice peers finish mentally while the child counts finger by finger',
+        sourceFragment: 'use of fingers to count out math solutions long after peers have stopped using this method',
+        color: '#c97b63'
+      },
+      {
+        id: 2,
+        shortZh: '2. 基礎算術提取',
+        shortEn: '2. Math Facts Recall',
+        titleZh: '難以提取基本數學事實',
+        titleEn: 'Trouble Recalling Basic Math Facts',
+        descZh: '難以從記憶中直接提取基本的數學事實（如簡單加減法與乘法表）。',
+        descEn: 'Trouble recalling basic math facts.',
+        cueZh: '面對 3 + 5、6 × 4 等常見算式，每次都像第一次見到，答案總是卡住或滑掉。',
+        cueEn: 'Simple facts like 3 + 5 or 6 × 4 feel unfamiliar each time, with answers slipping away.',
+        actionZh: '試著提取記憶',
+        actionEn: 'Try Recall',
+        hintZh: '點擊按鈕觀察算式記憶泡泡如何晃動與遺失',
+        hintEn: 'Click to see basic math fact bubbles wobble and slip away',
+        sourceFragment: 'trouble recalling basic math facts',
+        color: '#6b8299'
+      },
+      {
+        id: 3,
+        shortZh: '3. 符號數量與方向',
+        shortEn: '3. Symbols & Directions',
+        titleZh: '難以連結數字符號與數量、方向',
+        titleEn: 'Linking Numbers & Symbols to Amounts and Directions',
+        descZh: '難以將抽象的數字與數學符號，正確連結到實際的數量大小與方向概念。',
+        descEn: 'Difficulty linking numbers and symbols to amounts and directions.',
+        cueZh: '看到「5」很難直覺對應 5 顆蘋果，也容易混淆「+ / −」、「< / >」或數線左右方向。',
+        cueEn: 'Hard to map "5" to 5 apples, or connect signs like + / − and < / > to direction.',
+        actionZh: '切換數量 / 方向',
+        actionEn: 'Toggle Amount / Direction',
+        hintZh: '點擊按鈕在「數量對應」與「符號方向」之間切換演示',
+        hintEn: 'Click to toggle between Amount mapping and Symbol Direction',
+        sourceFragment: 'difficulty linking numbers and symbols to amounts and directions',
+        color: '#6b8e7b'
+      },
+      {
+        id: 4,
+        shortZh: '4. 金錢概念困難',
+        shortEn: '4. Money Sense',
+        titleZh: '對金錢概念與找零感到困難',
+        titleEn: 'Difficulty Making Sense of Money',
+        descZh: '難以理解金錢數值與換算，例如結帳時直接抓一把紙鈔和零錢遞給店員，而非數出正確金額。',
+        descEn: 'Difficulty making sense of money (e.g., handing a cashier a fistful of bills and change rather than counting it out).',
+        cueZh: '商品標價 35 元，孩子無法湊出 3 個十元與 1 個五元，乾脆把整把鈔票與硬幣交給店員。',
+        cueEn: 'For a $35 item, instead of counting out bills and coins, the child hands over a fistful of cash.',
+        actionZh: '再抓一把付款',
+        actionEn: 'Hand Over Fistful',
+        hintZh: '點擊按鈕重播「抓一把零錢與紙鈔遞給店員」的結帳畫面',
+        hintEn: 'Click to replay handing a fistful of bills and coins to the cashier',
+        sourceFragment: 'difficulty making sense of money (e.g., handing a cashier a fistful of bills and change rather than counting it out)',
+        color: '#d4a373'
+      },
+      {
+        id: 5,
+        shortZh: '5. 指針時鐘判讀',
+        shortEn: '5. Analog Clock',
+        titleZh: '無法判讀傳統指針式時鐘',
+        titleEn: 'Inability to Tell Time on an Analog Clock',
+        descZh: '無法看懂傳統指針式時鐘上的時間，分不清時針、分針與刻度對應的意義。',
+        descEn: 'Inability to tell time on an analog clock.',
+        cueZh: '指針指向 3 點整時，孩子常在「3 點」與「12 點 15 分」之間困惑打轉。',
+        cueEn: 'Looking at an analog clock, the hour and minute hands blur into confusing guesses.',
+        actionZh: '轉動指針測試',
+        actionEn: 'Spin Clock Hands',
+        hintZh: '點擊按鈕觀察時針與分針在孩子眼中的混淆狀態',
+        hintEn: 'Click to see how analog clock hands become confusing',
+        sourceFragment: 'inability to tell time on an analog clock',
+        color: '#8e7dbe'
+      },
+      {
+        id: 6,
+        shortZh: '6. 分辨左右方向',
+        shortEn: '6. Left vs. Right',
+        titleZh: '難以立即分辨左與右',
+        titleEn: 'Difficulty Immediately Sorting Out Right from Left',
+        descZh: '在需要即時反應時，難以立刻區分哪邊是左邊、哪邊是右邊。',
+        descEn: 'Difficulty immediately sorting out right from left.',
+        cueZh: '聽到「請往右轉」或「舉起左手」時，會先猶豫停頓，低頭確認雙手卻還是容易搞混。',
+        cueEn: 'When asked to turn right or raise the left hand, the child pauses and mixes up L and R.',
+        actionZh: '發送左右指令',
+        actionEn: 'Test L/R Prompt',
+        hintZh: '點擊按鈕測試孩子的左右方向反應',
+        hintEn: 'Click to test immediate left/right sorting',
+        sourceFragment: 'difficulty immediately sorting out right from left',
+        color: '#c97b63'
+      },
+      {
+        id: 7,
+        shortZh: '7. 規律與數字排序',
+        shortEn: '7. Patterns & Sequencing',
+        titleZh: '難以辨識規律與排列數字順序',
+        titleEn: 'Trouble Recognizing Patterns and Sequencing Numbers',
+        descZh: '難以察覺圖形或數字中的重複規律，也難以依序排列數字的前後關係。',
+        descEn: 'Trouble recognizing patterns and sequencing numbers.',
+        cueZh: '看到「2, 4, 6, __, 10」或「▲ ● ▲ ● __」時，容易填入錯誤的數字或圖案，順序也常跳號。',
+        cueEn: 'In sequences like 2, 4, 6, __, 10 or ▲ ● ▲ ● __, the next item feels unpredictable.',
+        actionZh: '測試規律排序',
+        actionEn: 'Test Sequence',
+        hintZh: '點擊按鈕觀看數字排序與圖樣規律的卡關動畫',
+        hintEn: 'Click to replay pattern and number sequencing confusion',
+        sourceFragment: 'trouble recognizing patterns and sequencing numbers',
+        color: '#6b8299'
+      }
+    ];
+
+    const FULL_SOURCE = `Signs of mathematical disabilities in children include use of fingers to count out math solutions long after peers have stopped using this method, trouble recalling basic math facts, difficulty linking numbers and symbols to amounts and directions, difficulty making sense of money (e.g., handing a cashier a fistful of bills and change rather than counting it out), inability to tell time on an analog clock, difficulty immediately sorting out right from left, and trouble recognizing patterns and sequencing numbers.`;
+
+    // =========================================================
+    // 2. Application State
+    // =========================================================
+    const state = {
+      index: 0,
+      lang: 'zh', // 'zh' | 'en' | 'bi'
+      soundOn: true,
+      autoPlay: false,
+      autoTimer: null,
+      progressTimer: null,
+      progressPct: 0,
+      sceneTimers: [],
+      sceneSubMode: 0 // Used for scene 3 toggle (0 = amount, 1 = direction) or variations
+    };
+
+    const AUTOPLAY_MS = 7500;
+
+    // =========================================================
+    // 3. Web Audio API Gentle Sound Effects
+    // =========================================================
+    let audioCtx = null;
+    function playTone(freq = 520, duration = 0.09, type = 'sine', vol = 0.06) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    function playChime() {
+      playTone(523.25, 0.08, 'sine', 0.05);
+      setTimeout(() => playTone(659.25, 0.11, 'sine', 0.05), 75);
+    }
+
+    function playTick() {
+      playTone(440, 0.05, 'triangle', 0.04);
+    }
+
+    // =========================================================
+    // 4. DOM References
+    // =========================================================
+    const el = {
+      appTitle: document.getElementById('app-title'),
+      badgeCategory: document.getElementById('badge-category'),
+      stageCounter: document.getElementById('stage-counter'),
+      btnLangZh: document.getElementById('btn-lang-zh'),
+      btnLangEn: document.getElementById('btn-lang-en'),
+      btnLangBi: document.getElementById('btn-lang-bi'),
+      btnSound: document.getElementById('btn-sound'),
+      soundIcon: document.getElementById('sound-icon'),
+      soundLabel: document.getElementById('sound-label'),
+      btnTts: document.getElementById('btn-tts'),
+      ttsLabel: document.getElementById('tts-label'),
+      btnSource: document.getElementById('btn-source'),
+      sourceLabel: document.getElementById('source-label'),
+      autoplayProgress: document.getElementById('autoplay-progress'),
+      scenePillText: document.getElementById('scene-pill-text'),
+      btnSceneAction: document.getElementById('btn-scene-action'),
+      sceneActionLabel: document.getElementById('scene-action-label'),
+      svgStage: document.getElementById('svg-stage'),
+      sceneHint: document.getElementById('scene-interaction-note'),
+      signNumberBadge: document.getElementById('sign-number-badge'),
+      signTitle: document.getElementById('sign-title'),
+      signTitleSub: document.getElementById('sign-title-sub'),
+      narrativeZhBox: document.getElementById('narrative-zh-box'),
+      narrativeZh: document.getElementById('narrative-zh'),
+      narrativeEnBox: document.getElementById('narrative-en-box'),
+      narrativeEn: document.getElementById('narrative-en'),
+      cueLabel: document.getElementById('cue-label'),
+      cueZh: document.getElementById('cue-zh'),
+      cueEn: document.getElementById('cue-en'),
+      btnPrev: document.getElementById('btn-prev'),
+      prevLabel: document.getElementById('prev-label'),
+      btnAutoplay: document.getElementById('btn-autoplay'),
+      autoplayIcon: document.getElementById('autoplay-icon'),
+      autoplayLabel: document.getElementById('autoplay-label'),
+      btnNext: document.getElementById('btn-next'),
+      nextLabel: document.getElementById('next-label'),
+      stagePills: document.getElementById('stage-pills'),
+      sourceDrawer: document.getElementById('source-drawer'),
+      btnCloseSource: document.getElementById('btn-close-source'),
+      sourcePassage: document.getElementById('source-passage')
+    };
+
+    function clearSceneTimers() {
+      state.sceneTimers.forEach(t => clearTimeout(t));
+      state.sceneTimers = [];
+    }
+
+    // =========================================================
+    // 5. Animated SVG Scene Builders (7 Vivid Scenes)
+    // =========================================================
+    function buildSceneSVG(sceneIndex) {
+      const isEn = state.lang === 'en';
+      const isBi = state.lang === 'bi';
+
+      switch (sceneIndex) {
+        case 0: // 1. Finger Counting
+          return `
+            <svg viewBox="0 0 560 300" class="w-full max-w-[540px] h-auto select-none">
+              <defs>
+                <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3d3a36" flood-opacity="0.08"/>
+                </filter>
+              </defs>
+              <!-- Blackboard -->
+              <rect x="175" y="14" width="210" height="58" rx="12" fill="#5c6f68" stroke="#485953" stroke-width="2.5" filter="url(#softShadow)"/>
+              <text x="280" y="51" text-anchor="middle" fill="#fffefc" font-size="24" font-weight="700" font-family="Inter, sans-serif">4 + 3 = ?</text>
+
+              <!-- Left: Peer (finished quickly) -->
+              <g transform="translate(30, 88)">
+                <rect x="0" y="0" width="190" height="188" rx="18" fill="#e6efe9" stroke="#cde0d4" stroke-width="1.5"/>
+                <text x="95" y="24" text-anchor="middle" fill="#4f6d5c" font-size="12" font-weight="700">
+                  ${isEn ? 'Peer (Mental Math)' : isBi ? '同儕 Peer' : '同儕（心算完成）'}
+                </text>
+                <!-- Peer bubble -->
+                <g class="anim-float">
+                  <rect x="52" y="36" width="86" height="34" rx="14" fill="#fffefc" stroke="#6b8e7b" stroke-width="1.5"/>
+                  <text x="95" y="58" text-anchor="middle" fill="#4f6d5c" font-size="16" font-weight="700">7! ✓</text>
+                </g>
+                <!-- Cute Peer Character -->
+                <circle cx="95" cy="118" r="30" fill="#f5d5c0" stroke="#3d3a36" stroke-width="2"/>
+                <path d="M66 112 Q95 78 124 112" fill="#5c534a"/>
+                <circle cx="85" cy="118" r="3" fill="#3d3a36"/>
+                <circle cx="105" cy="118" r="3" fill="#3d3a36"/>
+                <path d="M87 128 Q95 135 103 128" fill="none" stroke="#3d3a36" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="70" y="148" width="50" height="30" rx="12" fill="#6b8e7b"/>
+                <text x="95" y="168" text-anchor="middle" fill="#fffefc" font-size="11" font-weight="600">
+                  ${isEn ? 'Done!' : '秒答！'}
+                </text>
+              </g>
+
+              <!-- Right: Child still counting fingers -->
+              <g transform="translate(245, 88)">
+                <rect x="0" y="0" width="285" height="188" rx="18" fill="#f7e9e4" stroke="#ecd2c8" stroke-width="1.5"/>
+                <text x="142" y="24" text-anchor="middle" fill="#9e5641" font-size="12" font-weight="700">
+                  ${isEn ? 'Still Counting Fingers...' : isBi ? '仍用手指計數 Still Counting' : '仍長期依賴掰手指計數…'}
+                </text>
+
+                <!-- Sweat drop -->
+                <path d="M62 84 Q68 94 62 98 Q56 94 62 84 Z" fill="#6b8299" class="anim-sweat"/>
+
+                <!-- Child Face -->
+                <circle cx="90" cy="108" r="28" fill="#f5d5c0" stroke="#3d3a36" stroke-width="2"/>
+                <path d="M63 102 Q90 72 117 102" fill="#4a4036"/>
+                <circle cx="81" cy="108" r="3" fill="#3d3a36"/>
+                <circle cx="99" cy="108" r="3" fill="#3d3a36"/>
+                <path d="M84 120 Q90 116 96 120" fill="none" stroke="#3d3a36" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Animated 7 Fingers (Left 4 + Right 3) -->
+                <g transform="translate(138, 62)">
+                  <text id="finger-count-readout" x="64" y="18" text-anchor="middle" fill="#9e5641" font-size="15" font-weight="700">1...</text>
+                  <!-- Palm -->
+                  <rect x="14" y="68" width="102" height="36" rx="12" fill="#f5d5c0" stroke="#3d3a36" stroke-width="2"/>
+                  <!-- 7 Fingers -->
+                  <rect id="f-1" x="14" y="34" width="11" height="40" rx="5.5" fill="#f5d5c0" stroke="#3d3a36" stroke-width="1.8"/>
+                  <rect id="f-2" x="28" y="26" width="11" height="48" rx="5.5" fill="#f5d5c0" stroke="#3d3a36" stroke-width="1.8"/>
+                  <rect id="f-3" x="42" y="29" width="11" height="45" rx="5.5" fill="#f5d5c0" stroke="#3d3a36" stroke-width="1.8"/>
+                  <rect id="f-4" x="56" y="36" width="11" height="38" rx="5.5" fill="#f5d5c0" stroke="#3d3a36" stroke-width="1.8"/>
+                  <rect id="f-5" x="74" y="34" width="11" height="40" rx="5.5" fill="#f5d5c0" stroke="#3d3a36" stroke-width="1.8"/>
+                  <rect id="f-6" x="88" y="28" width="11" height="46" rx="5.5" fill="#f5d5c0" stroke="#3d3a36" stroke-width="1.8"/>
+                  <rect id="f-7" x="102" y="36" width="11" height="38" rx="5.5" fill="#f5d5c0" stroke="#3d3a36" stroke-width="1.8"/>
+                </g>
+
+                <text x="142" y="176" text-anchor="middle" fill="#78726a" font-size="11" font-weight="600">
+                  ${isEn ? '1, 2, 3, 4... 5, 6, 7!' : '1、2、3、4… 5、6、7！'}
+                </text>
+              </g>
+            </svg>
+          `;
+
+        case 1: // 2. Trouble Recalling Basic Math Facts
+          return `
+            <svg viewBox="0 0 560 300" class="w-full max-w-[540px] h-auto select-none">
+              <!-- Memory Cloud -->
+              <g class="anim-float">
+                <path d="M120 110 Q105 70 150 62 Q175 28 228 38 Q275 18 320 44 Q375 32 400 72 Q445 82 430 124 Q425 152 385 152 L145 152 Q105 150 120 110 Z" fill="#e8eef3" stroke="#6b8299" stroke-width="2" stroke-dasharray="6 4"/>
+              </g>
+
+              <!-- Floating Fact Cards that wobble & lose answers -->
+              <g id="fact-card-1" transform="translate(135, 58)" class="anim-wobble">
+                <rect id="fact-box-1" x="0" y="0" width="96" height="44" rx="10" fill="#fffefc" stroke="#6b8299" stroke-width="2"/>
+                <text x="48" y="28" text-anchor="middle" fill="#3d3a36" font-size="16" font-weight="700">3 + 5 = <tspan id="fact-ans-1" fill="#c97b63">?</tspan></text>
+              </g>
+
+              <g id="fact-card-2" transform="translate(248, 42)" class="anim-float">
+                <rect id="fact-box-2" x="0" y="0" width="96" height="44" rx="10" fill="#fffefc" stroke="#c97b63" stroke-width="2"/>
+                <text x="48" y="28" text-anchor="middle" fill="#3d3a36" font-size="16" font-weight="700">6 × 4 = <tspan id="fact-ans-2" fill="#c97b63">?</tspan></text>
+              </g>
+
+              <g id="fact-card-3" transform="translate(322, 96)" class="anim-wobble">
+                <rect id="fact-box-3" x="0" y="0" width="92" height="42" rx="10" fill="#fffefc" stroke="#8e7dbe" stroke-width="2"/>
+                <text x="46" y="27" text-anchor="middle" fill="#3d3a36" font-size="15" font-weight="700">9 − 2 = <tspan id="fact-ans-3" fill="#c97b63">?</tspan></text>
+              </g>
+
+              <!-- Slipping Answer Chips -->
+              <g id="slipping-answers">
+                <g id="chip-1" style="transition: transform 0.6s ease, opacity 0.6s ease;">
+                  <rect x="165" y="165" width="34" height="28" rx="8" fill="#f7e9e4" stroke="#c97b63" stroke-width="1.5" transform="rotate(-14 182 179)"/>
+                  <text x="182" y="184" text-anchor="middle" fill="#9e5641" font-size="14" font-weight="700" transform="rotate(-14 182 179)">8</text>
+                </g>
+
+                <g id="chip-2" style="transition: transform 0.6s ease, opacity 0.6s ease;">
+                  <rect x="355" y="170" width="38" height="28" rx="8" fill="#efecf8" stroke="#8e7dbe" stroke-width="1.5" transform="rotate(18 374 184)"/>
+                  <text x="374" y="189" text-anchor="middle" fill="#68569c" font-size="14" font-weight="700" transform="rotate(18 374 184)">24</text>
+                </g>
+              </g>
+
+              <!-- Child thinking hard -->
+              <g transform="translate(230, 185)">
+                <circle cx="50" cy="42" r="32" fill="#f5d5c0" stroke="#3d3a36" stroke-width="2.2"/>
+                <path d="M19 36 Q50 4 81 36" fill="#4a4036"/>
+                <!-- Concentrating eyes -->
+                <path d="M35 40 Q40 36 45 40" fill="none" stroke="#3d3a36" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M55 40 Q60 36 65 40" fill="none" stroke="#3d3a36" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="43" y1="54" x2="57" y2="54" stroke="#3d3a36" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Question mark -->
+                <text x="95" y="24" fill="#c97b63" font-size="24" font-weight="800" class="anim-wobble">?</text>
+              </g>
+
+              <text x="280" y="284" text-anchor="middle" fill="#78726a" font-size="12" font-weight="600">
+                ${isEn ? 'Basic arithmetic facts slip away instead of snapping into memory' : '基礎加減乘除事實難以從記憶中直接提取'}
+              </text>
+            </svg>
+          `;
+
+        case 2: // 3. Linking Numbers & Symbols to Amounts & Directions
+          const showDirection = state.sceneSubMode % 2 === 1;
+          return `
+            <svg viewBox="0 0 560 300" class="w-full max-w-[540px] h-auto select-none">
+              <!-- Mode Banner -->
+              <rect x="165" y="12" width="230" height="32" rx="16" fill="#e6efe9" stroke="#6b8e7b" stroke-width="1.5"/>
+              <text x="280" y="33" text-anchor="middle" fill="#426150" font-size="12.5" font-weight="700">
+                ${showDirection
+                  ? (isEn ? 'Mode B: Symbols & Directions' : '模式 B：符號與方向連結困難')
+                  : (isEn ? 'Mode A: Numbers & Amounts' : '模式 A：數字與實際數量連結困難')}
+              </text>
+
+              ${!showDirection ? `
+                <!-- Left: Abstract Number 5 -->
+                <g transform="translate(55, 72)">
+                  <rect x="0" y="0" width="135" height="150" rx="18" fill="#fffefc" stroke="#6b8299" stroke-width="2"/>
+                  <text x="67" y="30" text-anchor="middle" fill="#6b8299" font-size="12" font-weight="700">${isEn ? 'Numeral' : '抽象數字'}</text>
+                  <text x="67" y="112" text-anchor="middle" fill="#3d3a36" font-size="72" font-weight="800">5</text>
+                </g>
+
+                <!-- Tangled / Broken Connector -->
+                <path d="M195 145 C235 90, 295 200, 345 145" fill="none" stroke="#c97b63" stroke-width="3.5" class="anim-dash"/>
+                <circle cx="270" cy="145" r="18" fill="#f7e9e4" stroke="#c97b63" stroke-width="2"/>
+                <text x="270" y="151" text-anchor="middle" fill="#c97b63" font-size="18" font-weight="800">?</text>
+
+                <!-- Right: Concrete Amounts (Apples) -->
+                <g transform="translate(350, 72)">
+                  <rect x="0" y="0" width="155" height="150" rx="18" fill="#fffefc" stroke="#6b8e7b" stroke-width="2"/>
+                  <text x="77" y="30" text-anchor="middle" fill="#6b8e7b" font-size="12" font-weight="700">${isEn ? 'Real Amount (5)' : '實際數量（5顆）'}</text>
+                  <!-- 5 Apples -->
+                  <g class="anim-float">
+                    <circle cx="42" cy="70" r="13" fill="#c97b63"/>
+                    <path d="M42 57 Q46 50 50 54" fill="none" stroke="#5c6f68" stroke-width="2.5"/>
+                    <circle cx="78" cy="70" r="13" fill="#c97b63"/>
+                    <path d="M78 57 Q82 50 86 54" fill="none" stroke="#5c6f68" stroke-width="2.5"/>
+                    <circle cx="114" cy="70" r="13" fill="#c97b63"/>
+                    <path d="M114 57 Q118 50 122 54" fill="none" stroke="#5c6f68" stroke-width="2.5"/>
+                    <circle cx="60" cy="112" r="13" fill="#c97b63"/>
+                    <path d="M60 99 Q64 92 68 96" fill="none" stroke="#5c6f68" stroke-width="2.5"/>
+                    <circle cx="98" cy="112" r="13" fill="#c97b63"/>
+                    <path d="M98 99 Q102 92 106 96" fill="none" stroke="#5c6f68" stroke-width="2.5"/>
+                  </g>
+                </g>
+              ` : `
+                <!-- Direction & Symbol Mode -->
+                <g transform="translate(50, 76)">
+                  <rect x="0" y="0" width="460" height="145" rx="18" fill="#fffefc" stroke="#6b8299" stroke-width="2"/>
+                  <!-- Number line -->
+                  <line x1="45" y1="95" x2="415" y2="95" stroke="#3d3a36" stroke-width="2.5"/>
+                  <polygon points="45,95 57,89 57,101" fill="#3d3a36"/>
+                  <polygon points="415,95 403,89 403,101" fill="#3d3a36"/>
+                  <text x="68" y="122" text-anchor="middle" fill="#c97b63" font-size="13" font-weight="700">← − (${isEn ? 'Decrease' : '變少'})</text>
+                  <text x="385" y="122" text-anchor="middle" fill="#6b8e7b" font-size="13" font-weight="700">+ (${isEn ? 'Increase' : '變多'}) →</text>
+
+                  <!-- Confused Symbols -->
+                  <g class="anim-wobble" style="transform-origin: 230px 55px;">
+                    <rect x="130" y="22" width="54" height="44" rx="12" fill="#f7e9e4" stroke="#c97b63" stroke-width="2"/>
+                    <text x="157" y="52" text-anchor="middle" fill="#9e5641" font-size="26" font-weight="800">&lt;</text>
+
+                    <text x="230" y="52" text-anchor="middle" fill="#78726a" font-size="22" font-weight="800">⇄ ?</text>
+
+                    <rect x="276" y="22" width="54" height="44" rx="12" fill="#e6efe9" stroke="#6b8e7b" stroke-width="2"/>
+                    <text x="303" y="52" text-anchor="middle" fill="#426150" font-size="26" font-weight="800">&gt;</text>
+                  </g>
+                </g>
+              `}
+
+              <text x="280" y="268" text-anchor="middle" fill="#78726a" font-size="12" font-weight="600">
+                ${showDirection
+                  ? (isEn ? 'Symbols (+, −, <, >) fail to link clearly to direction' : '「+、−、<、>」符號與數線方向難以產生直覺連結')
+                  : (isEn ? 'Abstract numerals feel disconnected from real-world quantities' : '抽象數字「5」與實際物品數量之間缺乏直覺連結')}
+              </text>
+            </svg>
+          `;
+
+        case 3: // 4. Making Sense of Money (Fistful of bills and change)
+          return `
+            <svg viewBox="0 0 560 300" class="w-full max-w-[540px] h-auto select-none">
+              <!-- Store Counter -->
+              <rect x="30" y="210" width="500" height="58" rx="12" fill="#e8dfd3" stroke="#cfc2b0" stroke-width="2"/>
+              <!-- Price Tag -->
+              <g transform="translate(232, 138)">
+                <rect x="0" y="0" width="94" height="46" rx="10" fill="#fffefc" stroke="#d4a373" stroke-width="2"/>
+                <text x="47" y="18" text-anchor="middle" fill="#8a5d34" font-size="11" font-weight="700">${isEn ? 'TOTAL' : '應付金額'}</text>
+                <text x="47" y="38" text-anchor="middle" fill="#3d3a36" font-size="18" font-weight="800">$35</text>
+              </g>
+
+              <!-- Left: Child holding out a fistful of bills & coins -->
+              <g transform="translate(48, 65)">
+                <circle cx="60" cy="65" r="28" fill="#f5d5c0" stroke="#3d3a36" stroke-width="2"/>
+                <path d="M33 60 Q60 28 87 60" fill="#4a4036"/>
+                <circle cx="51" cy="65" r="3" fill="#3d3a36"/>
+                <circle cx="69" cy="65" r="3" fill="#3d3a36"/>
+                <path d="M53 77 Q60 73 67 77" fill="none" stroke="#3d3a36" stroke-width="2"/>
+                <rect x="35" y="93" width="50" height="52" rx="12" fill="#d4a373"/>
+                <!-- Extended Arm -->
+                <path d="M85 112 L145 102" stroke="#f5d5c0" stroke-width="14" stroke-linecap="round"/>
+                <circle cx="148" cy="102" r="10" fill="#f5d5c0" stroke="#3d3a36" stroke-width="1.8"/>
+              </g>
+
+              <!-- Fistful of Bills & Coins Tumbling Out -->
+              <g id="money-fistful" transform="translate(178, 72)">
+                <g class="anim-pop" style="animation-delay: 0.05s;">
+                  <rect x="10" y="30" width="56" height="28" rx="4" fill="#c5dec9" stroke="#5c7d62" stroke-width="1.5" transform="rotate(-18 38 44)"/>
+                  <text x="38" y="49" text-anchor="middle" fill="#3b5740" font-size="12" font-weight="700" transform="rotate(-18 38 44)">$100</text>
+                </g>
+                <g class="anim-pop" style="animation-delay: 0.18s;">
+                  <rect x="34" y="14" width="52" height="26" rx="4" fill="#f2d5cf" stroke="#b56b5c" stroke-width="1.5" transform="rotate(14 60 27)"/>
+                  <text x="60" y="31" text-anchor="middle" fill="#8f4a3c" font-size="12" font-weight="700" transform="rotate(14 60 27)">$50</text>
+                </g>
+                <!-- Coins -->
+                <g style="animation: coinTumble 0.9s ease-out forwards;">
+                  <circle cx="28" cy="95" r="14" fill="#e8c882" stroke="#a8843b" stroke-width="1.8"/>
+                  <text x="28" y="100" text-anchor="middle" fill="#73571e" font-size="11" font-weight="800">$10</text>
+                  <circle cx="62" cy="106" r="12" fill="#d9d4cc" stroke="#8a847c" stroke-width="1.8"/>
+                  <text x="62" y="110" text-anchor="middle" fill="#524d47" font-size="10" font-weight="800">$5</text>
+                  <circle cx="88" cy="90" r="11" fill="#e6b89c" stroke="#a66f4e" stroke-width="1.8"/>
+                  <text x="88" y="94" text-anchor="middle" fill="#75492e" font-size="10" font-weight="800">$1</text>
+                  <circle cx="48" cy="76" r="12" fill="#e8c882" stroke="#a8843b" stroke-width="1.8"/>
+                  <text x="48" y="80" text-anchor="middle" fill="#73571e" font-size="10" font-weight="800">$10</text>
+                </g>
+              </g>
+
+              <!-- Right: Cashier -->
+              <g transform="translate(390, 56)">
+                <circle cx="55" cy="65" r="28" fill="#f5d5c0" stroke="#3d3a36" stroke-width="2"/>
+                <path d="M27 58 Q55 34 83 58 L83 45 Q55 24 27 45 Z" fill="#6b8e7b"/>
+                <circle cx="46" cy="65" r="3" fill="#3d3a36"/>
+                <circle cx="64" cy="65" r="3" fill="#3d3a36"/>
+                <ellipse cx="55" cy="77" rx="4" ry="5" fill="#3d3a36"/>
+                <rect x="28" y="93" width="54" height="62" rx="12" fill="#6b8e7b"/>
+                <text x="55" y="128" text-anchor="middle" fill="#fffefc" font-size="11" font-weight="700">${isEn ? 'Cashier' : '店員'}</text>
+                <!-- Surprised bubble -->
+                <g class="anim-float">
+                  <rect x="4" y="0" width="102" height="30" rx="12" fill="#fffefc" stroke="#d4a373" stroke-width="1.5"/>
+                  <text x="55" y="20" text-anchor="middle" fill="#8a5d34" font-size="11.5" font-weight="700">
+                    ${isEn ? 'Too much? 🤔' : '這有幾元？🤔'}
+                  </text>
+                </g>
+              </g>
+
+              <text x="280" y="245" text-anchor="middle" fill="#5c5246" font-size="12.5" font-weight="700">
+                ${isEn ? 'Hands over a fistful of bills & change rather than counting it out' : '直接抓一把紙鈔與零錢遞給店員，而非數出正確金額'}
+              </text>
+            </svg>
+          `;
+
+        case 4: // 5. Analog Clock
+          return `
+            <svg viewBox="0 0 560 300" class="w-full max-w-[540px] h-auto select-none">
+              <!-- Large Analog Clock -->
+              <g transform="translate(150, 26)">
+                <circle cx="110" cy="110" r="96" fill="#fffefc" stroke="#8e7dbe" stroke-width="6"/>
+                <circle cx="110" cy="110" r="84" fill="none" stroke="#e8e2d9" stroke-width="1.5" stroke-dasharray="3 6"/>
+                <!-- Numbers -->
+                <text x="110" y="42" text-anchor="middle" fill="#3d3a36" font-size="16" font-weight="700">12</text>
+                <text x="182" y="116" text-anchor="middle" fill="#3d3a36" font-size="16" font-weight="700">3</text>
+                <text x="110" y="188" text-anchor="middle" fill="#3d3a36" font-size="16" font-weight="700">6</text>
+                <text x="38" y="116" text-anchor="middle" fill="#3d3a36" font-size="16" font-weight="700">9</text>
+
+                <!-- Hour Hand (to 3) -->
+                <line id="clock-hour" x1="110" y1="110" x2="156" y2="110" stroke="#3d3a36" stroke-width="6" stroke-linecap="round"/>
+                <!-- Minute Hand (to 12, spins on trigger) -->
+                <line id="clock-minute" x1="110" y1="110" x2="110" y2="48" stroke="#c97b63" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="110" cy="110" r="6" fill="#8e7dbe"/>
+              </g>
+
+              <!-- Confused Guesses -->
+              <g transform="translate(375, 48)" class="anim-float">
+                <rect x="0" y="0" width="150" height="58" rx="14" fill="#efecf8" stroke="#8e7dbe" stroke-width="1.8"/>
+                <text x="75" y="25" text-anchor="middle" fill="#5e4d8f" font-size="13" font-weight="700">
+                  ${isEn ? '3:00? 12:15?' : '是 3:00 還是 12:15？'}
+                </text>
+                <text x="75" y="45" text-anchor="middle" fill="#78726a" font-size="11.5" font-weight="600">
+                  ${isEn ? 'Which hand is which?' : '長針短針傻傻分不清'}
+                </text>
+              </g>
+
+              <g transform="translate(385, 130)" class="anim-wobble">
+                <rect x="0" y="0" width="130" height="44" rx="12" fill="#f7e9e4" stroke="#c97b63" stroke-width="1.5"/>
+                <text x="65" y="28" text-anchor="middle" fill="#9e5641" font-size="15" font-weight="800">?? : ??</text>
+              </g>
+
+              <text x="280" y="268" text-anchor="middle" fill="#78726a" font-size="12" font-weight="600">
+                ${isEn ? 'Unable to map analog clock hands and dial marks to actual time' : '難以判讀傳統指針式時鐘的時針、分針與時刻'}
+              </text>
+            </svg>
+          `;
+
+        case 5: // 6. Left vs Right
+          return `
+            <svg viewBox="0 0 560 300" class="w-full max-w-[540px] h-auto select-none">
+              <!-- Command Banner -->
+              <rect x="155" y="14" width="250" height="36" rx="18" fill="#f7e9e4" stroke="#c97b63" stroke-width="1.8"/>
+              <text id="lr-prompt-text" x="280" y="37" text-anchor="middle" fill="#9e5641" font-size="13.5" font-weight="800">
+                ${isEn ? 'Prompt: "Turn RIGHT!"' : '指令：「請舉起右手 / 往右轉！」'}
+              </text>
+
+              <!-- Left Arrow -->
+              <g id="lr-left-card" transform="translate(48, 92)" class="anim-wobble">
+                <rect x="0" y="0" width="115" height="90" rx="16" fill="#e8eef3" stroke="#6b8299" stroke-width="2"/>
+                <text x="57" y="42" text-anchor="middle" fill="#4f6478" font-size="28" font-weight="800">← L</text>
+                <text x="57" y="70" text-anchor="middle" fill="#4f6478" font-size="13" font-weight="700">${isEn ? 'LEFT?' : '左邊？'}</text>
+              </g>
+
+              <!-- Center Child Looking Both Ways -->
+              <g transform="translate(225, 76)" class="anim-head-tilt">
+                <circle cx="55" cy="52" r="32" fill="#f5d5c0" stroke="#3d3a36" stroke-width="2.2"/>
+                <path d="M24 46 Q55 12 86 46" fill="#4a4036"/>
+                <circle cx="45" cy="52" r="3.2" fill="#3d3a36"/>
+                <circle cx="65" cy="52" r="3.2" fill="#3d3a36"/>
+                <path d="M47 66 Q55 61 63 66" fill="none" stroke="#3d3a36" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="28" y="84" width="54" height="58" rx="14" fill="#6b8e7b"/>
+                <!-- Both arms raised uncertainly -->
+                <path d="M28 96 L4 74" stroke="#f5d5c0" stroke-width="12" stroke-linecap="round"/>
+                <path d="M82 96 L106 74" stroke="#f5d5c0" stroke-width="12" stroke-linecap="round"/>
+                <text x="55" y="162" text-anchor="middle" fill="#c97b63" font-size="13" font-weight="800">? ⇄ ?</text>
+              </g>
+
+              <!-- Right Arrow -->
+              <g id="lr-right-card" transform="translate(397, 92)" class="anim-wobble">
+                <rect x="0" y="0" width="115" height="90" rx="16" fill="#e6efe9" stroke="#6b8e7b" stroke-width="2"/>
+                <text x="57" y="42" text-anchor="middle" fill="#426150" font-size="28" font-weight="800">R →</text>
+                <text x="57" y="70" text-anchor="middle" fill="#426150" font-size="13" font-weight="700">${isEn ? 'RIGHT?' : '右邊？'}</text>
+              </g>
+
+              <text x="280" y="274" text-anchor="middle" fill="#78726a" font-size="12" font-weight="600">
+                ${isEn ? 'Hesitates and mixes up left and right when an immediate response is needed' : '需要即時反應時，難以立刻區分左邊與右邊'}
+              </text>
+            </svg>
+          `;
+
+        case 6: // 7. Patterns & Number Sequencing
+        default:
+          return `
+            <svg viewBox="0 0 560 300" class="w-full max-w-[540px] h-auto select-none">
+              <!-- Row 1: Number Sequence -->
+              <text x="60" y="42" fill="#6b8299" font-size="12.5" font-weight="700">
+                ${isEn ? 'Number Sequencing:' : '數字排序困難：'}
+              </text>
+              <g transform="translate(60, 54)">
+                <rect x="0" y="0" width="68" height="58" rx="12" fill="#fffefc" stroke="#6b8299" stroke-width="2"/>
+                <text x="34" y="38" text-anchor="middle" fill="#3d3a36" font-size="24" font-weight="800">2</text>
+
+                <rect x="86" y="0" width="68" height="58" rx="12" fill="#fffefc" stroke="#6b8299" stroke-width="2"/>
+                <text x="120" y="38" text-anchor="middle" fill="#3d3a36" font-size="24" font-weight="800">4</text>
+
+                <rect x="172" y="0" width="68" height="58" rx="12" fill="#fffefc" stroke="#6b8299" stroke-width="2"/>
+                <text x="206" y="38" text-anchor="middle" fill="#3d3a36" font-size="24" font-weight="800">6</text>
+
+                <!-- Missing / Wrong slot -->
+                <g id="seq-wrong-slot" class="anim-wobble" style="transform-origin: 292px 29px;">
+                  <rect x="258" y="0" width="68" height="58" rx="12" fill="#f7e9e4" stroke="#c97b63" stroke-width="2.5" stroke-dasharray="5 4"/>
+                  <text id="seq-guess-num" x="292" y="38" text-anchor="middle" fill="#c97b63" font-size="24" font-weight="800">7?</text>
+                </g>
+
+                <rect x="344" y="0" width="68" height="58" rx="12" fill="#fffefc" stroke="#6b8299" stroke-width="2"/>
+                <text x="378" y="38" text-anchor="middle" fill="#3d3a36" font-size="24" font-weight="800">10</text>
+              </g>
+
+              <!-- Row 2: Visual Pattern -->
+              <text x="60" y="152" fill="#6b8e7b" font-size="12.5" font-weight="700">
+                ${isEn ? 'Pattern Recognition:' : '規律辨識困難：'}
+              </text>
+              <g transform="translate(60, 166)">
+                <rect x="0" y="0" width="68" height="58" rx="12" fill="#e6efe9" stroke="#6b8e7b" stroke-width="2"/>
+                <polygon points="34,14 50,44 18,44" fill="#6b8e7b"/>
+
+                <rect x="86" y="0" width="68" height="58" rx="12" fill="#f8efe4" stroke="#d4a373" stroke-width="2"/>
+                <circle cx="120" cy="29" r="15" fill="#d4a373"/>
+
+                <rect x="172" y="0" width="68" height="58" rx="12" fill="#e6efe9" stroke="#6b8e7b" stroke-width="2"/>
+                <polygon points="206,14 222,44 190,44" fill="#6b8e7b"/>
+
+                <rect x="258" y="0" width="68" height="58" rx="12" fill="#f8efe4" stroke="#d4a373" stroke-width="2"/>
+                <circle cx="292" cy="29" r="15" fill="#d4a373"/>
+
+                <!-- Uncertain Next Pattern -->
+                <g class="anim-bounce-tile">
+                  <rect x="344" y="0" width="68" height="58" rx="12" fill="#efecf8" stroke="#8e7dbe" stroke-width="2.5" stroke-dasharray="5 4"/>
+                  <text x="378" y="37" text-anchor="middle" fill="#68569c" font-size="22" font-weight="800">■?</text>
+                </g>
+              </g>
+
+              <text x="280" y="268" text-anchor="middle" fill="#78726a" font-size="12" font-weight="600">
+                ${isEn ? 'Hard to spot repeating rules or predict what number/shape comes next' : '難以察覺規律規則，也難以預測或排列下一個數字與圖形'}
+              </text>
+            </svg>
+          `;
+      }
+    }
+
+    // Run per-scene micro-animations after SVG mounts
+    function triggerSceneAnimation(sceneIndex) {
+      clearSceneTimers();
+      playChime();
+
+      if (sceneIndex === 0) {
+        // Animate fingers 1..7 sequentially
+        const readout = document.getElementById('finger-count-readout');
+        for (let i = 1; i <= 7; i++) {
+          const t = setTimeout(() => {
+            const f = document.getElementById(`f-${i}`);
+            if (f) f.classList.add('finger-active');
+            if (readout) readout.textContent = i < 7 ? `${i}...` : '7!';
+            playTick();
+          }, i * 380);
+          state.sceneTimers.push(t);
+        }
+      } else if (sceneIndex === 1) {
+        // Animate recall attempts on the 3 math fact cards: think -> wrong/uncertain guess -> slip back to '?'
+        const steps = [
+          { id: 1, guess: '9?', chip: 'chip-1', delay: 250 },
+          { id: 2, guess: '18?', chip: 'chip-2', delay: 1100 },
+          { id: 3, guess: '6?', chip: null, delay: 1950 }
+        ];
+        steps.forEach(({ id, guess, chip, delay }) => {
+          const box = document.getElementById(`fact-box-${id}`);
+          const ans = document.getElementById(`fact-ans-${id}`);
+          const chipEl = chip ? document.getElementById(chip) : null;
+          state.sceneTimers.push(setTimeout(() => {
+            if (box) box.setAttribute('fill', '#f8efe4');
+            if (ans) ans.textContent = '...';
+            playTick();
+          }, delay));
+          state.sceneTimers.push(setTimeout(() => {
+            if (ans) ans.textContent = guess;
+            if (chipEl) {
+              chipEl.style.transform = 'translateY(14px)';
+              chipEl.style.opacity = '0.35';
+            }
+            playTone(330, 0.08, 'triangle', 0.04);
+          }, delay + 360));
+          state.sceneTimers.push(setTimeout(() => {
+            if (box) box.setAttribute('fill', '#fffefc');
+            if (ans) ans.textContent = '?';
+            if (chipEl) {
+              chipEl.style.transform = 'translateY(0px)';
+              chipEl.style.opacity = '1';
+            }
+          }, delay + 780));
+        });
+      } else if (sceneIndex === 4) {
+        // Spin clock minute hand gently to show confusion
+        const minHand = document.getElementById('clock-minute');
+        if (minHand) {
+          minHand.style.transformOrigin = '110px 110px';
+          minHand.style.animation = 'spinConfused 2.2s ease-in-out';
+        }
+      } else if (sceneIndex === 6) {
+        // Cycle wrong guesses 7? -> 9? -> ?
+        const guess = document.getElementById('seq-guess-num');
+        if (guess) {
+          const guesses = ['7?', '9?', '?'];
+          guesses.forEach((g, idx) => {
+            const t = setTimeout(() => {
+              guess.textContent = g;
+              playTick();
+            }, (idx + 1) * 650);
+            state.sceneTimers.push(t);
+          });
+        }
+      }
+    }
+
+    // =========================================================
+    // 6. Render UI
+    // =========================================================
+    function renderStagePills() {
+      el.stagePills.innerHTML = SCENES.map((s, idx) => {
+        const label = state.lang === 'en' ? s.shortEn : s.shortZh;
+        const activeClass = idx === state.index ? 'active' : 'bg-[#faf8f5] hover:bg-[#f0ebe3] text-[#5e5850] border border-[#e8e2d9]';
+        return `
+          <button type="button" data-idx="${idx}" class="stage-pill ${activeClass} px-2.5 py-2 rounded-xl text-xs font-semibold text-left truncate cursor-pointer">
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      el.stagePills.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          goToScene(idx);
+        });
+      });
+    }
+
+    function renderSourceHighlight() {
+      const current = SCENES[state.index];
+      const frag = current.sourceFragment;
+      const escaped = frag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const html = FULL_SOURCE.replace(
+        new RegExp(`(${escaped})`, 'i'),
+        `<mark class="bg-[#f7e9e4] text-[#9e5641] font-semibold px-1.5 py-0.5 rounded">$1</mark>`
+      );
+      el.sourcePassage.innerHTML = html;
+    }
+
+    function render() {
+      const s = SCENES[state.index];
+      const isZh = state.lang === 'zh';
+      const isEn = state.lang === 'en';
+      const isBi = state.lang === 'bi';
+
+      // Header labels
+      el.badgeCategory.textContent = isEn ? 'Child Neuropsychology' : isBi ? '兒童神經心理 Child Neuropsych' : '兒童發展與神經心理';
+      el.appTitle.textContent = isEn
+        ? 'Signs of Mathematical Disabilities in Children'
+        : isBi
+          ? '兒童數學學習障礙的徵兆 | Signs of Mathematical Disabilities'
+          : '兒童數學學習障礙的徵兆';
+      el.stageCounter.textContent = `${state.index + 1} / ${SCENES.length}`;
+
+      // Language buttons
+      [el.btnLangZh, el.btnLangEn, el.btnLangBi].forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-[#5e5850]');
+      });
+      const activeLangBtn = isZh ? el.btnLangZh : isEn ? el.btnLangEn : el.btnLangBi;
+      activeLangBtn.classList.add('active');
+      activeLangBtn.classList.remove('text-[#5e5850]');
+
+      // Audio/Source labels
+      el.soundIcon.textContent = state.soundOn ? '🔊' : '🔇';
+      el.soundLabel.textContent = isEn ? (state.soundOn ? 'Sound On' : 'Muted') : (state.soundOn ? '音效開' : '靜音');
+      el.ttsLabel.textContent = isEn ? 'Read' : '朗讀';
+      el.sourceLabel.textContent = isEn ? 'Source' : '原文';
+
+      // Scene card
+      el.scenePillText.textContent = isEn ? `Sign 0${s.id}` : `徵兆 0${s.id}`;
+      el.sceneActionLabel.textContent = isEn ? s.actionEn : s.actionZh;
+      el.sceneHint.textContent = isEn ? s.hintEn : s.hintZh;
+      el.signNumberBadge.textContent = s.id;
+
+      if (isZh) {
+        el.signTitle.textContent = s.titleZh;
+        el.signTitleSub.classList.add('hidden');
+        el.narrativeZhBox.classList.remove('hidden');
+        el.narrativeEnBox.classList.add('hidden');
+        el.cueZh.classList.remove('hidden');
+        el.cueEn.classList.add('hidden');
+      } else if (isEn) {
+        el.signTitle.textContent = s.titleEn;
+        el.signTitleSub.classList.add('hidden');
+        el.narrativeZhBox.classList.add('hidden');
+        el.narrativeEnBox.classList.remove('hidden');
+        el.cueZh.classList.add('hidden');
+        el.cueEn.classList.remove('hidden');
+      } else {
+        el.signTitle.textContent = s.titleZh;
+        el.signTitleSub.textContent = s.titleEn;
+        el.signTitleSub.classList.remove('hidden');
+        el.narrativeZhBox.classList.remove('hidden');
+        el.narrativeEnBox.classList.remove('hidden');
+        el.cueZh.classList.remove('hidden');
+        el.cueEn.classList.remove('hidden');
+      }
+
+      el.narrativeZh.textContent = s.descZh;
+      el.narrativeEn.textContent = s.descEn;
+      el.cueLabel.textContent = isEn ? 'Clinical Observation' : isBi ? '日常觀察亮點 Clinical Cue' : '日常觀察亮點';
+      el.cueZh.textContent = s.cueZh;
+      el.cueEn.textContent = s.cueEn;
+
+      // Nav buttons
+      el.prevLabel.textContent = isEn ? 'Prev' : '上一個';
+      el.nextLabel.textContent = isEn ? 'Next' : '下一個';
+      el.autoplayIcon.textContent = state.autoPlay ? '⏸' : '▶';
+      el.autoplayLabel.textContent = isEn
+        ? (state.autoPlay ? 'Pause' : 'Auto-Play')
+        : (state.autoPlay ? '暫停播放' : '自動播放');
+
+      // Render SVG & run micro-animation
+      el.svgStage.innerHTML = buildSceneSVG(state.index);
+      triggerSceneAnimation(state.index);
+
+      renderStagePills();
+      renderSourceHighlight();
+    }
+
+    // =========================================================
+    // 7. Navigation & Auto-Play Logic
+    // =========================================================
+    function goToScene(idx) {
+      state.index = (idx + SCENES.length) % SCENES.length;
+      state.sceneSubMode = 0;
+      if (state.autoPlay) {
+        restartAutoplayTimers();
+      } else {
+        el.autoplayProgress.style.width = '0%';
+      }
+      render();
+    }
+
+    function stopAutoplay() {
+      state.autoPlay = false;
+      clearInterval(state.autoTimer);
+      clearInterval(state.progressTimer);
+      state.autoTimer = null;
+      state.progressTimer = null;
+      el.autoplayProgress.style.width = '0%';
+      render();
+    }
+
+    function restartAutoplayTimers() {
+      clearInterval(state.autoTimer);
+      clearInterval(state.progressTimer);
+      state.progressPct = 0;
+      el.autoplayProgress.style.width = '0%';
+
+      const stepMs = 100;
+      state.progressTimer = setInterval(() => {
+        state.progressPct += (stepMs / AUTOPLAY_MS) * 100;
+        el.autoplayProgress.style.width = `${Math.min(state.progressPct, 100)}%`;
+      }, stepMs);
+
+      state.autoTimer = setInterval(() => {
+        state.index = (state.index + 1) % SCENES.length;
+        state.progressPct = 0;
+        render();
+      }, AUTOPLAY_MS);
+    }
+
+    function toggleAutoplay() {
+      if (state.autoPlay) {
+        stopAutoplay();
+      } else {
+        state.autoPlay = true;
+        restartAutoplayTimers();
+        render();
+      }
+    }
+
+    // =========================================================
+    // 8. Event Listeners
+    // =========================================================
+    el.btnLangZh.addEventListener('click', () => { state.lang = 'zh'; render(); });
+    el.btnLangEn.addEventListener('click', () => { state.lang = 'en'; render(); });
+    el.btnLangBi.addEventListener('click', () => { state.lang = 'bi'; render(); });
+
+    el.btnSound.addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      if (state.soundOn) playChime();
+      render();
+    });
+
+    el.btnTts.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const s = SCENES[state.index];
+      const text = state.lang === 'en'
+        ? `${s.titleEn}. ${s.descEn}`
+        : `${s.titleZh}。${s.descZh}`;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = state.lang === 'en' ? 'en-US' : 'zh-TW';
+      utter.rate = 0.96;
+      window.speechSynthesis.speak(utter);
+    });
+
+    el.btnSource.addEventListener('click', () => {
+      el.sourceDrawer.classList.toggle('hidden');
+    });
+    el.btnCloseSource.addEventListener('click', () => {
+      el.sourceDrawer.classList.add('hidden');
+    });
+
+    el.btnSceneAction.addEventListener('click', () => {
+      if (state.index === 2) {
+        state.sceneSubMode += 1;
+      }
+      el.svgStage.innerHTML = buildSceneSVG(state.index);
+      triggerSceneAnimation(state.index);
+    });
+
+    el.btnPrev.addEventListener('click', () => goToScene(state.index - 1));
+    el.btnNext.addEventListener('click', () => goToScene(state.index + 1));
+    el.btnAutoplay.addEventListener('click', toggleAutoplay);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goToScene(state.index + 1);
+      else if (e.key === 'ArrowLeft') goToScene(state.index - 1);
+      else if (e.key === ' ') {
+        e.preventDefault();
+        toggleAutoplay();
+      }
+    });
+
+    // Initial render
+    window.addEventListener('load', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
